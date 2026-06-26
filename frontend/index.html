@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Generator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>ASCII Art Generator</h1>
+
+    <form action="/ascii-art-web" method="POST">
+        <label for="text">Enter your text:</label><br>
+        <textarea id="text" name="text" rows="4" cols="50" required></textarea><br>
+      
+        <label for="banner">Choose a banner style:</label>
+        <select id="banner" name="banner">
+          <option value="standard">Standard</option>
+          <option value="shadow">Shadow</option>
+          <option value="thinkertoy">Thinkertoy</option>
+        </select><br><br>
+      
+        <button type="submit">Generate</button>
+    </form>
+
+    <hr>
+
+    <pre>{{if .Result}}{{.Result}}{{else}}Please enter some text and click Generate.{{end}}</pre>
+</body>
+</html>
